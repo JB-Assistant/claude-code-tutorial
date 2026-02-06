@@ -1,0 +1,91 @@
+name: testing
+description: Testing standards and best practices
+version: 1.0.0
+patterns:
+  - "*.test.ts"
+  - "*.test.tsx"
+  - "*.spec.ts"
+  - "*.spec.tsx"
+  - "**/__tests__/**/*"
+
+rules:
+  # Test Structure
+  - Use descriptive test names that explain behavior
+  - Follow Arrange-Act-Assert pattern
+  - One assertion per test (as a guideline)
+  - Group related tests with describe blocks
+  
+  # Test Files
+  - Colocate tests with source files (Component.test.tsx)
+  - Or use __tests__ directory for complex suites
+  - Name test files with `.test.` or `.spec.` suffix
+  
+  # Testing Philosophy
+  - Test behavior, not implementation
+  - Test user-facing functionality
+  - Don't test implementation details
+  - Write tests that give confidence
+  
+  # Mocks
+  - Mock external dependencies (APIs, databases)
+  - Use jest.mock or vi.mock for modules
+  - Clear mocks between tests
+  - Mock at the right level (don't over-mock)
+  
+  # React Testing
+  - Use React Testing Library
+  - Query elements by role, label, or text (not test IDs)
+  - Use user-event for interactions
+  - Test accessibility — use getByRole
+  
+  # Async Testing
+  - Use findBy for async elements
+  - Use waitFor for async assertions
+  - Always await user events
+  
+  # Coverage
+  - Aim for high coverage on critical paths
+  - Don't chase 100% coverage blindly
+  - Cover edge cases and error scenarios
+  
+  # Test Data
+  - Use factories or builders for test data
+  - Keep test data minimal and relevant
+  - Use realistic data (not 'foo', 'bar')
+
+examples:
+  good: |
+    import { render, screen } from '@testing-library/react';
+    import userEvent from '@testing-library/user-event';
+    import { Button } from './Button';
+    
+    describe('Button', () => {
+      it('calls onClick when clicked', async () => {
+        // Arrange
+        const handleClick = vi.fn();
+        render(<Button onClick={handleClick}>Click me</Button>);
+        
+        // Act
+        await userEvent.click(screen.getByRole('button', { name: /click me/i }));
+        
+        // Assert
+        expect(handleClick).toHaveBeenCalledTimes(1);
+      });
+      
+      it('is disabled when disabled prop is true', () => {
+        render(<Button disabled>Click me</Button>);
+        
+        expect(screen.getByRole('button')).toBeDisabled();
+      });
+    });
+    
+  bad: |
+    test('button works', () => {
+      const wrapper = shallow(<Button />);
+      expect(wrapper.find('button')).toHaveLength(1);
+    });
+    
+    test('test', () => {
+      const result = add(1, 2);
+      expect(result).toBe(3);
+    });

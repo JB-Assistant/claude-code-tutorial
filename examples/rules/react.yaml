@@ -1,0 +1,109 @@
+name: react
+description: React component and hook best practices
+version: 1.0.0
+patterns:
+  - "*.tsx"
+  - "*.jsx"
+  - "**/hooks/**/*.ts"
+
+rules:
+  # Components
+  - Use functional components with hooks (no class components)
+  - Props interface named `{ComponentName}Props`
+  - Use destructured props in component parameters
+  - One component per file (as a rule of thumb)
+  - Keep components under 150 lines — extract if larger
+  
+  # Hooks
+  - Follow Rules of Hooks (only call at top level)
+  - Use custom hooks to share logic
+  - Name custom hooks with `use` prefix
+  - Keep useEffect focused — one concern per effect
+  - Always provide dependency arrays for useEffect/useCallback/useMemo
+  
+  # State Management
+  - Use useState for local component state
+  - Use useReducer for complex state logic
+  - Lift state up when needed by multiple components
+  - Avoid prop drilling — use context for deeply shared state
+  
+  # Performance
+  - Use React.memo for expensive pure components
+  - Use useMemo for expensive calculations
+  - Use useCallback for function props to memoized children
+  - Don't premature optimize — measure first
+  
+  # JSX
+  - Use self-closing tags when no children: `<Component />`
+  - Use parentheses for multiline JSX
+  - Place closing tag on new line for multiline
+  - Use fragment shorthand `<>...</>` when no key needed
+  
+  # Event Handlers
+  - Prefix handlers with `handle`: `handleClick`, `handleSubmit`
+  - Use event type annotations: `React.MouseEvent<HTMLButtonElement>`
+  - Prevent default explicitly when needed
+  
+  # Styling
+  - Use Tailwind CSS utility classes
+  - Use `cn()` utility for conditional classes
+  - Avoid inline styles except for dynamic values
+  
+  # Testing
+  - Colocate tests with components
+  - Test behavior, not implementation
+  - Use React Testing Library
+  - Mock external dependencies
+
+examples:
+  good: |
+    interface ButtonProps {
+      children: React.ReactNode;
+      onClick?: () => void;
+      variant?: 'primary' | 'secondary';
+      disabled?: boolean;
+    }
+    
+    export function Button({
+      children,
+      onClick,
+      variant = 'primary',
+      disabled = false,
+    }: ButtonProps): JSX.Element {
+      return (
+        <button
+          onClick={onClick}
+          disabled={disabled}
+          className={cn(
+            'px-4 py-2 rounded',
+            variant === 'primary' && 'bg-blue-500 text-white',
+            variant === 'secondary' && 'bg-gray-200 text-gray-800',
+            disabled && 'opacity-50 cursor-not-allowed'
+          )}
+        >
+          {children}
+        </button>
+      );
+    }
+    
+  bad: |
+    // Class component
+    class Button extends React.Component {
+      render() {
+        return <button>{this.props.children}</button>;
+      }
+    }
+    
+    // No props interface
+    function Button(props) {
+      return <button onClick={props.onClick}>{props.children}</button>;
+    }
+    
+    // Inline styles
+    function Button({ children }) {
+      return (
+        <button style={{ padding: '8px', background: 'blue' }}>
+          {children}
+        </button>
+      );
+    }

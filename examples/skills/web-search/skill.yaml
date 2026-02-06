@@ -1,0 +1,25 @@
+name: web-search
+description: Search the web using Brave Search API for research and documentation
+version: 1.0.0
+author: Your Name
+
+commands:
+  search:
+    description: Search the web for information
+    args:
+      - name: query
+        description: Search query
+        required: true
+      - name: count
+        description: Number of results (1-10)
+        required: false
+        default: "5"
+    script: scripts/search.sh
+    
+  research:
+    description: Deep research on a topic
+    args:
+      - name: topic
+        description: Topic to research
+        required: true
+    script: scripts/research.sh

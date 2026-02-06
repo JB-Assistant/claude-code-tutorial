@@ -1,0 +1,83 @@
+name: typescript
+description: TypeScript coding standards and best practices
+version: 1.0.0
+patterns:
+  - "*.ts"
+  - "*.tsx"
+  - "*.mts"
+  - "*.cts"
+
+rules:
+  # Type System
+  - Use strict TypeScript mode (strict: true in tsconfig.json)
+  - Enable noImplicitAny and strictNullChecks
+  - Prefer `interface` over `type` for object definitions
+  - Use `type` for unions, intersections, and mapped types
+  
+  # Functions
+  - Use explicit return types on exported functions
+  - Prefer arrow functions for callbacks
+  - Use function declarations for named functions
+  - Avoid using `any` — use `unknown` with type guards instead
+  
+  # Types
+  - Define Props interfaces for React components: `ComponentNameProps`
+  - Use readonly arrays: `ReadonlyArray<T>` or `readonly T[]`
+  - Use optional chaining (`?.`) instead of manual null checks
+  - Use nullish coalescing (`??`) for default values
+  
+  # Enums
+  - Prefer union types over enums for simple cases
+  - Use const enums when enum is needed
+  - Consider using `as const` for immutable objects
+  
+  # Generics
+  - Use descriptive names for type parameters (T, U, V for simple cases)
+  - Constrain generics when possible: `<T extends Base>`
+  - Provide default types for generics: `<T = string>`
+  
+  # Imports/Exports
+  - Use explicit exports (avoid `export *`)
+  - Prefer named exports over default exports
+  - Use path aliases for deep imports (`@/components`)
+  
+  # Error Handling
+  - Use custom error classes for domain errors
+  - Type error responses explicitly
+  - Avoid throwing literals (throw new Error('message'))
+  
+examples:
+  good: |
+    interface UserProps {
+      name: string;
+      email: string;
+      age?: number;
+    }
+    
+    export function formatUser(user: UserProps): string {
+      return `${user.name} <${user.email}>`;
+    }
+    
+    type Status = 'loading' | 'success' | 'error';
+    
+    const config = {
+      apiUrl: 'https://api.example.com',
+      timeout: 5000,
+    } as const;
+    
+  bad: |
+    type UserProps = {
+      name: string;
+      email: string;
+    };
+    
+    // No explicit return type
+    export function formatUser(user: any) {
+      return user.name + ' <' + user.email + '>';
+    }
+    
+    enum Status {
+      Loading = 'loading',
+      Success = 'success',
+      Error = 'error',
+    }
